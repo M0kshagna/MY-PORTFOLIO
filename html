@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gunturu Vivek — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #0f172a;
+      --bg2: #0b1220;
+      --card: rgba(255,255,255,0.04);
+      --accent: #7c3aed;
+      --glass: rgba(255,255,255,0.03);
+      --text: #e6eef8;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--text);-webkit-font-smoothing:antialiased}
+    .container{max-width:980px;margin:48px auto;padding:24px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);backdrop-filter:blur(6px);padding:22px;border-radius:14px;display:flex;gap:20px;align-items:center}
+    .profile{width:160px;flex-shrink:0}
+    .profile img{width:160px;height:160px;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,0.06)}
+    .intro{flex:1}
+    h1{margin:0;font-size:28px;letter-spacing:0.4px}
+    .title{color:var(--accent);font-weight:700;font-size:14px;margin-top:6px}
+    p.lead{margin:12px 0 18px;color:rgba(230,238,248,0.85);line-height:1.45}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+    .box{background:var(--glass);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .box h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:rgba(230,238,248,0.7)}
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02);font-size:13px}
+    .hobbies ul{margin:6px 0 0 18px}
+    footer{margin-top:18px;text-align:center;color:rgba(230,238,248,0.55);font-size:13px}
+
+    /* responsive */
+    @media (max-width:720px){
+      .card{flex-direction:column;align-items:flex-start}
+      .profile{width:120px}
+      .profile img{width:120px;height:120px}
+      .grid{grid-template-columns:1fr}
+    }
+
+    /* subtle entrance */
+    .card{transform:translateY(6px);opacity:0;animation:enter .6s ease-out forwards}
+    @keyframes enter{to{transform:none;opacity:1}}
+
+    /* small utility */
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;background:linear-gradient(90deg,var(--accent),#4f46e5);color:white;font-weight:600;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="profile">
+        <!-- Replace 'profile.jpg' with your photo file name -->
+        <img src="profile.jpg" alt="Gunturu Vivek">
+      </div>
+      <div class="intro">
+        <h1>Gunturu Vivek</h1>
+        <div class="title">Aspiring Web Developer & Enthusiast</div>
+        <p class="lead">Hello — I'm Vivek. I enjoy building simple, clean web pages and learning new web technologies. Below are a few of my skills and hobbies.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" href="#contact">Contact</a>
+          <a class="btn" href="#more" style="background:transparent;border:1px solid rgba(255,255,255,0.06)">More</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <h3>Skills</h3>
+        <div class="skills">
+          <div class="skill">HTML</div>
+          <div class="skill">CSS</div>
+          <div class="skill">JavaScript (basics)</div>
+          <div class="skill">Responsive design</div>
+        </div>
+      </div>
+
+      <div class="box hobbies">
+        <h3>Hobbies</h3>
+        <ul>
+          <li>Playing cricket</li>
+          <li>Badminton</li>
+          <li>Kabbadi</li>
+          <li>Watching Pspk movies</li>
+        </ul>
+      </div>
+
+      <div class="box" id="more">
+        <h3>About Me</h3>
+        <p style="margin:8px 0 0;color:rgba(230,238,248,0.8);line-height:1.45">I'm a learner who loves sports and movies. I build small web projects to practice and improve my skills — always open to collaborating on beginner projects.</p>
+      </div>
+
+      <div class="box" id="contact">
+        <h3>Contact</h3>
+        <p style="margin:8px 0 0;font-size:14px;color:rgba(230,238,248,0.9)">Email: <strong>vivek@example.com</strong></p>
+        <p style="margin:6px 0 0;font-size:14px;color:rgba(230,238,248,0.9)">Location: India</p>
+      </div>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Gunturu Vivek — Simple portfolio
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
